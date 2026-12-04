@@ -21,8 +21,9 @@ LINE = (208, 200, 184)
 SKY = (124, 168, 196)
 SEA = (62, 110, 150)
 
-FB = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
-FR = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+_BASE = os.path.dirname(os.path.abspath(__file__))
+FB = os.path.join(_BASE, "fonts", "NotoSans-Bold.ttf")
+FR = os.path.join(_BASE, "fonts", "NotoSans-Regular.ttf")
 
 def F(path, size):
     return ImageFont.truetype(path, size)
