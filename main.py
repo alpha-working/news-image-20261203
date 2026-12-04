@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The World in One Day — Thursday 3 December 2026. Fresh renderer written from scratch."""
 from PIL import Image, ImageDraw, ImageFont
+import os
 import textwrap
 
 W = H = 1024
@@ -330,7 +331,8 @@ def main():
         d.text((102, fy), ln, font=F(FR, 11), fill=INK)
         fy += 14
     d.text((102, 992), LEGEND, font=F(FR, 9), fill=GREY)
-    img.save("entry.png", optimize=True)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+    img.save(os.path.join(out_dir, "entry.png"), optimize=True)
 
 if __name__ == "__main__":
     main()
